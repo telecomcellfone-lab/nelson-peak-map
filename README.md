@@ -110,7 +110,7 @@ King at LINZ confirmed there is no raster export yet, it is on their backlog.
 
 ## Trip reports
 
-Two club archives, 123 of the 209 peaks covered.
+Two club archives, 119 of the 209 peaks covered.
 
 | Club | Reports | Notes |
 |---|---|---|
@@ -154,13 +154,26 @@ copied, and they are never turned into a claim about the track. The panel says
 yourself, because a report is one person's day in one set of conditions, often
 years ago.
 
-Matching free text to peaks has two traps, both handled:
+Matching free text to peaks has these traps, all handled:
 
 * Club titles read "Destination, Area, Date", but the separator is sometimes a
   dash. Splitting only on commas made "Gordons Knob - Mt Richmond FP" look like
   a trip up Mount Richmond.
 * "Mt Richmond FP" is a park, not a peak. Without a rule for that, every trip
   in the forest park looked like a trip up the mountain.
+* **Macrons.** The name filter kept only plain letters, so "Kākāpō Peak"
+  became "k k p" and was never matched to anything. Names and titles are now
+  folded to plain letters first, so "Kākāpō" and "Kakapo" both match. This
+  affected every te reo name with a macron.
+* **Words inside words.** Matching used to look for a name anywhere in a
+  title, so Mount Bell picked up "Campbell" and Cone Peak picked up "scones".
+  It now needs the whole word, with an optional "s" or "'s".
+* **Short names.** A name with no distinctive word of four or more letters,
+  like Red Hill or Dun Mountain, is matched as the whole phrase.
+
+Fixing the last two removed a lot of wrong matches and added some right ones,
+so coverage moved from 123 peaks to 119, but the reports shown are now about
+the right places.
 
 One limitation remains and is visible in the app. Matching is by distinctive
 word, so "Arthur's Pass" still turns up under Mount Arthur. Titles are shown in

@@ -49,7 +49,7 @@ import urllib.request
 import urllib.parse
 
 from build_data import SSL_CTX, DATA, log
-from build_reports import (parse_date, key_words, first_chunk,
+from build_reports import (parse_date, key_words, has_word, first_chunk,
                            only_a_park_name, names_another_feature,
                            normalise)
 
@@ -221,14 +221,14 @@ def main():
         for r in reports:
             low = normalise(r["title"].lower())
             tags = normalise(" | ".join(r.get("tags") or []).lower())
-            in_title = all(w in low for w in words)
-            in_tags = all(w in tags for w in words)
+            in_title = all(has_word(w, low) for w in words)
+            in_tags = all(has_word(w, tags) for w in words)
             if not (in_title or in_tags):
                 continue
             # A title match means the trip was named for this place. A tag
             # match means the trip passed through it, which is still worth
             # reading but is not a report of that climb.
-            about = in_title and all(w in first_chunk(low) for w in words)                 and not only_a_park_name(low, words)                 and not names_another_feature(low, words, p["name"])
+            about = in_title and all(has_word(w, first_chunk(low)) for w in words)                 and not only_a_park_name(low, words)                 and not names_another_feature(low, words, p["name"])
             hits.append(dict(r, about=about))
         if hits:
             hits.sort(key=lambda r: (r["about"], r["year"] or 0), reverse=True)

@@ -2285,14 +2285,6 @@
    "doc": null,
    "reports": [
     {
-     "title": "Hopelessly Cupola – Nelson Lakes National Park",
-     "date": "2024-02-28",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/hopelessly-cupola-nelson-lakes-national-park/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
      "title": "Hopelessly head over heels for Hopeless",
      "date": "2024-02-28",
      "year": 2024,
@@ -2336,6 +2328,14 @@
      "date": "2024-04-24",
      "year": 2024,
      "url": "https://wtmc.org.nz/trip-report/holy-cupola/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Dodging lazy trees on Waiau Pass￼",
+     "date": "2023-05-18",
+     "year": 2023,
+     "url": "https://wtmc.org.nz/trip-report/dodging-lazy-trees-on-waiau-pass%ef%bf%bc/",
      "about": false,
      "club": "WTMC"
     }
@@ -4896,13 +4896,6 @@
      "club": "WTMC"
     },
     {
-     "title": "Mt. Campbell from Brooklyn Valley, Kahurangi NP, 23 July 2023",
-     "date": "2023-07-23",
-     "year": 2023,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=788:mt-campbell-from-brooklyn-valley,-kahurangi-np,-23-july-2023&catid=9",
-     "about": true
-    },
-    {
      "title": "Jingle bells, jingle bells… mid-winter Christmas is here !",
      "date": "2022-04-11",
      "year": 2022,
@@ -4918,52 +4911,26 @@
      "about": true
     },
     {
-     "title": "Mount Campbell, Kahurangi National Park, 22 May 2016",
-     "date": "2016-05-22",
-     "year": 2016,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=342:mount-campbell-kahurangi-national-park-22-may-2016&catid=9",
-     "about": true
-    },
-    {
-     "title": "Cape Campbell, Marlborough, 14-15 June 2014",
-     "date": "2014-06-15",
-     "year": 2014,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=402:cape-campbell,-marlborough,-14-15-june-2014&catid=9",
-     "about": true
-    },
-    {
-     "title": "Mt Campbell – Kahurangi NP, 20 July 2013",
-     "date": "2013-07-20",
-     "year": 2013,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=442:mt-campbell-–-kahurangi-np,-20-july-2013&catid=9",
-     "about": true
-    },
-    {
-     "title": "Crossover: Mt. Campbell–Flora – Arthur Range, Kahurangi NP, 16 Mar 2013",
-     "date": null,
-     "year": 2013,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=455:crossover-mt-campbell–flora-–-arthur-range,-kahurangi-np,-16-mar-2013&catid=9",
-     "about": true
-    },
-    {
-     "title": "Mt Campbell - 16 November 2003",
-     "date": "2003-11-16",
-     "year": 2003,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=927:mt-campbell-16-november-2003&catid=9",
-     "about": true
-    },
-    {
-     "title": "Cape Campbell – Marlborough, 17 Nov 2103",
-     "date": null,
-     "year": null,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=429:cape-campbell-–-marlborough,-17-nov-2103&catid=9",
-     "about": true
-    },
-    {
      "title": "Papakura o Taranaki |Pouākai Circuit – Egmont National Park",
      "date": "2025-04-26",
      "year": 2025,
      "url": "https://wtmc.org.nz/trip-report/papakura-o-taranaki-pouakai-circuit-egmont-national-park/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Pouakai Circuit – Egmont National Park",
+     "date": "2024-03-05",
+     "year": 2024,
+     "url": "https://wtmc.org.nz/trip-report/pouakai-circuit-egmont-national-park-2/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Pouakai Circuit",
+     "date": "2024-03-05",
+     "year": 2024,
+     "url": "https://wtmc.org.nz/trip-report/pouakai-circuit-5/",
      "about": false,
      "club": "WTMC"
     }
@@ -7782,7 +7749,16 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": null
+   "reports": [
+    {
+     "title": "Kākāpō Peak – with no unicorns or doughnuts left behind",
+     "date": "2024-06-25",
+     "year": 2024,
+     "url": "https://wtmc.org.nz/trip-report/kakapo-peak-with-no-unicorns-or-doughnuts-left-behind/",
+     "about": true,
+     "club": "WTMC"
+    }
+   ]
   },
   {
    "id": 582502574,
@@ -22632,16 +22608,7 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": [
-    {
-     "title": "Across the Paparoa Range for Matariki",
-     "date": "2026-07-30",
-     "year": 2026,
-     "url": "https://wtmc.org.nz/trip-report/paparoa-range-matariki-weekend-trip-report/",
-     "about": false,
-     "club": "WTMC"
-    }
-   ]
+   "reports": null
   },
   {
    "id": 10680028523,
@@ -47598,7 +47565,70 @@
      "Alpine Route"
     ]
    },
-   "reports": null
+   "reports": [
+    {
+     "title": "White lights and bright snow: Old Man Hut Circuit",
+     "date": "2022-07-28",
+     "year": 2022,
+     "url": "https://wtmc.org.nz/trip-report/white-lights-and-bright-snow-old-man-hut-circuit/",
+     "about": true,
+     "club": "WTMC"
+    },
+    {
+     "title": "Old Man Hut, Richmond Ranges",
+     "date": "2020-11-21",
+     "year": 2020,
+     "url": "https://wtmc.org.nz/trip-report/old-man-hut-richmond-ranges/",
+     "about": true,
+     "club": "WTMC"
+    },
+    {
+     "title": "Old Man Circuit, Mt Richmond FP, 8 Oct 2016",
+     "date": null,
+     "year": 2016,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=318:old-man-circuit-mt-richmond-fp-8-oct-2016&catid=9",
+     "about": true
+    },
+    {
+     "title": "Lake Chalice/Old Man - 19-20 February 2005",
+     "date": "2005-02-20",
+     "year": 2005,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=1010:lake-chalice-old-man-19-20-february-2005&catid=9",
+     "about": true
+    },
+    {
+     "title": "Richmond Range (a primer)",
+     "date": "2026-01-08",
+     "year": 2026,
+     "url": "https://wtmc.org.nz/trip-report/richmond-range-primer/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Otago Mountain Biking – sunshine and snow",
+     "date": "2024-04-04",
+     "year": 2024,
+     "url": "https://wtmc.org.nz/trip-report/otago-mountainbiking/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Mount Richmond Tripping",
+     "date": "2021-06-28",
+     "year": 2021,
+     "url": "https://wtmc.org.nz/trip-report/mount-richmond-tripping/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Rintoul Hut",
+     "date": "2021-06-30",
+     "year": 2021,
+     "url": "https://wtmc.org.nz/trip-report/rintoul-hut/",
+     "about": false,
+     "club": "WTMC"
+    }
+   ]
   },
   {
    "id": 2196626466,
@@ -48340,7 +48370,70 @@
      "Alpine Route"
     ]
    },
-   "reports": null
+   "reports": [
+    {
+     "title": "White lights and bright snow: Old Man Hut Circuit",
+     "date": "2022-07-28",
+     "year": 2022,
+     "url": "https://wtmc.org.nz/trip-report/white-lights-and-bright-snow-old-man-hut-circuit/",
+     "about": true,
+     "club": "WTMC"
+    },
+    {
+     "title": "Old Man Hut, Richmond Ranges",
+     "date": "2020-11-21",
+     "year": 2020,
+     "url": "https://wtmc.org.nz/trip-report/old-man-hut-richmond-ranges/",
+     "about": true,
+     "club": "WTMC"
+    },
+    {
+     "title": "Old Man Circuit, Mt Richmond FP, 8 Oct 2016",
+     "date": null,
+     "year": 2016,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=318:old-man-circuit-mt-richmond-fp-8-oct-2016&catid=9",
+     "about": true
+    },
+    {
+     "title": "Lake Chalice/Old Man - 19-20 February 2005",
+     "date": "2005-02-20",
+     "year": 2005,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=1010:lake-chalice-old-man-19-20-february-2005&catid=9",
+     "about": true
+    },
+    {
+     "title": "Richmond Range (a primer)",
+     "date": "2026-01-08",
+     "year": 2026,
+     "url": "https://wtmc.org.nz/trip-report/richmond-range-primer/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Otago Mountain Biking – sunshine and snow",
+     "date": "2024-04-04",
+     "year": 2024,
+     "url": "https://wtmc.org.nz/trip-report/otago-mountainbiking/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Mount Richmond Tripping",
+     "date": "2021-06-28",
+     "year": 2021,
+     "url": "https://wtmc.org.nz/trip-report/mount-richmond-tripping/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Rintoul Hut",
+     "date": "2021-06-30",
+     "year": 2021,
+     "url": "https://wtmc.org.nz/trip-report/rintoul-hut/",
+     "about": false,
+     "club": "WTMC"
+    }
+   ]
   },
   {
    "id": 8578910726,
@@ -57009,34 +57102,6 @@
    },
    "reports": [
     {
-     "title": "Heartbreak ridge Browning hut circuit, Mt Richmond FP, 5 Mar 2023",
-     "date": null,
-     "year": 2023,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=771:heartbreak-ridge-browning-hut-circuit,-mt-richmond-fp,-5-mar-2023&catid=9",
-     "about": true
-    },
-    {
-     "title": "Hacket Browning, Mt Richmond FP, 24 Jul 2022",
-     "date": null,
-     "year": 2022,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=697:hacket-browning,-mt-richmond-fp,-24-jul-2022&catid=9",
-     "about": true
-    },
-    {
-     "title": "Browning Hut, Mt Richmond FP, 16 May 2021",
-     "date": "2021-05-16",
-     "year": 2021,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=609:browning-hut,-mt-richmond-fp,-16-may-2021&catid=9",
-     "about": true
-    },
-    {
-     "title": "Browning Hut & Totara Saddle, Mt Richmond FP, 2 Aug 2020",
-     "date": null,
-     "year": 2020,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=547:browning-hut-totara-saddle,-mt-richmond-fp,-2-aug-2020&catid=9",
-     "about": true
-    },
-    {
      "title": "Mount Brown Hut, Hokitika, 10 Oct 2015",
      "date": null,
      "year": 2015,
@@ -57044,33 +57109,11 @@
      "about": true
     },
     {
-     "title": "Hacket–Browning Huts Loop, Mount Richmond FP, 5 July 2014",
-     "date": "2014-07-05",
-     "year": 2014,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=404:hacket–browning-huts-loop,-mount-richmond-fp,-5-july-2014&catid=9",
-     "about": true
-    },
-    {
-     "title": "Browning Hut to Rocks Hut – Mt Richmond FP, 5-6 Oct 2013",
-     "date": null,
-     "year": 2013,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=435:browning-hut-to-rocks-hut-–-mt-richmond-fp,-5-6-oct-2013&catid=9",
-     "about": true
-    },
-    {
-     "title": "Hacket–Browning Huts – Mt Richmond FP, 9 Apr 2012",
+     "title": "Brown Hill – Kahurangi NP, 18-19 Feb 2012",
      "date": null,
      "year": 2012,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=506:hacket–browning-huts-–-mt-richmond-fp,-9-apr-2012&catid=9",
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=520:brown-hill-–-kahurangi-np,-18-19-feb-2012&catid=9",
      "about": true
-    },
-    {
-     "title": "Pelorus Track – Mt Richmond Forest Park",
-     "date": "2026-01-08",
-     "year": 2026,
-     "url": "https://wtmc.org.nz/trip-report/pelorus-track-mt-richmond-forest-park/",
-     "about": false,
-     "club": "WTMC"
     },
     {
      "title": "Pāua Hut Family Trip – Remutaka Forest Park",
@@ -65223,70 +65266,7 @@
     "alerts": [],
     "others": []
    },
-   "reports": [
-    {
-     "title": "A Baldy – South King – Mitre Flats Hut adventure – Tararua Forest Park",
-     "date": "2025-04-15",
-     "year": 2025,
-     "url": "https://wtmc.org.nz/trip-report/a-baldy-south-king-mitre-flats-hut-adventure-tararua-forest-park/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Turning into popsicles on Baldy…",
-     "date": "2022-04-11",
-     "year": 2022,
-     "url": "https://wtmc.org.nz/trip-report/turning-into-popsicles-on-baldy/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Fosters Clearing & Mt Baldy – Mt Richmond FP, 3-4 Mar 2012",
-     "date": null,
-     "year": 2012,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=505:fosters-clearing-mt-baldy-–-mt-richmond-fp,-3-4-mar-2012&catid=9",
-     "about": true
-    },
-    {
-     "title": "Fosters Clearing/Mt Baldy - 4-5 December 2004",
-     "date": "2004-12-05",
-     "year": 2004,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=996:fosters-clearing-mt-baldy-4-5-december-2004&catid=9",
-     "about": true
-    },
-    {
-     "title": "Dorset Ridge – Tararua Forest Park",
-     "date": "2025-05-23",
-     "year": 2025,
-     "url": "https://wtmc.org.nz/trip-report/dorset-ridge-tararua-forest-park/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
-     "title": "Broken Axe Pinnacles – a day walk",
-     "date": "2025-02-17",
-     "year": 2025,
-     "url": "https://wtmc.org.nz/trip-report/broken-axe-pinnacles-day-walk/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
-     "title": "Tarn Ridge Hut Loop – Tararua Forest Park",
-     "date": "2024-05-19",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/tarn-ridge-hut-loop-tararua-forest-park/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
-     "title": "Broken Axe Pinnacles – The Not Tappy, Light and Fast Daywalk",
-     "date": "2024-03-26",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/the-not-tappy-light-and-fast-daywalk/",
-     "about": false,
-     "club": "WTMC"
-    }
-   ]
+   "reports": null
   },
   {
    "id": 4941795554,
@@ -74870,59 +74850,11 @@
    },
    "reports": [
     {
-     "title": "Te Atuaoparapara – Ruahine Forest Park",
-     "date": "2025-05-16",
-     "year": 2025,
-     "url": "https://wtmc.org.nz/trip-report/te-atuaoparapara-ruahine-forest-park/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Te Atuaoparapara peak – Ruahine Forest Park",
-     "date": "2024-12-26",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/te-atuaoparapara-peak-ruahine-forest-park/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
      "title": "Parapara Peak - 14-15 May 2005",
      "date": "2005-05-15",
      "year": 2005,
      "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=1025:parapara-peak-14-15-may-2005&catid=9",
      "about": true
-    },
-    {
-     "title": "Waikamaka Hut",
-     "date": "2022-04-13",
-     "year": 2022,
-     "url": "https://wtmc.org.nz/trip-report/waikamaka-hut/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
-     "title": "Kapiti Island",
-     "date": "2021-06-28",
-     "year": 2021,
-     "url": "https://wtmc.org.nz/trip-report/kapiti-island/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
-     "title": "Mountain Biking on the Kāpiti Coast",
-     "date": "2021-06-28",
-     "year": 2021,
-     "url": "https://wtmc.org.nz/trip-report/mountain-biking-on-the-kapiti-coast/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
-     "title": "Waterfall Hut",
-     "date": "2019-12-01",
-     "year": 2019,
-     "url": "https://wtmc.org.nz/trip-report/waterfall-hut-2/",
-     "about": false,
-     "club": "WTMC"
     }
    ]
   },
@@ -78402,7 +78334,50 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": null
+   "reports": [
+    {
+     "title": "Saddle Hill made Easy, Sunday 12 October 2025",
+     "date": "2025-10-12",
+     "year": 2025,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=903:saddle-hill-made-easy,-sunday-12-october-2025&catid=9",
+     "about": true
+    },
+    {
+     "title": "Dew Lakes and Saddle Hill Route Loop, Nelson, 23 Feb 2025",
+     "date": null,
+     "year": 2025,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=871:dew-lakes-and-saddle-hill-route-loop,-nelson,-23-feb-2025&catid=9",
+     "about": true
+    },
+    {
+     "title": "Saddle Hill via The Zig Zag Track, Mt Richmond FP, 1 Oct 2023",
+     "date": null,
+     "year": 2023,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=797:saddle-hill-via-the-zig-zag-track,-mt-richmond-fp,-1-oct-2023&catid=9",
+     "about": true
+    },
+    {
+     "title": "Saddle Hill / The Doubles, Mt Richmond FP, 14 May 2022",
+     "date": "2022-05-14",
+     "year": 2022,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=688:saddle-hill-the-doubles,-mt-richmond-fp,-14-may-2022&catid=9",
+     "about": true
+    },
+    {
+     "title": "Saddle Hill Exploration: 18th April 2021",
+     "date": "2021-04-18",
+     "year": 2021,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=593:saddle-hill-exploration-18th-april-2021&catid=9",
+     "about": true
+    },
+    {
+     "title": "Saddle Hill (The Doubles), Mt Richmond Forest Park - 28 July 2018",
+     "date": "2018-07-28",
+     "year": 2018,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=175:saddle-hill-the-doubles-mt-richmond-forest-park-28-july-2018&catid=9",
+     "about": true
+    }
+   ]
   },
   {
    "id": 10680028548,
@@ -84867,54 +84842,6 @@
      "about": true
     },
     {
-     "title": "Round the Mountain Track – Tongariro National Park",
-     "date": "2024-02-25",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/round-the-mountain-track-tongariro-national-park/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Otago Mountain Biking – sunshine and snow",
-     "date": "2024-04-04",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/otago-mountainbiking/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Outrageous Otago mountain biking",
-     "date": "2024-04-10",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/outrageous-otago-mountain-biking/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Around the Mountain Circuit – Egmont National Park",
-     "date": "2023-05-29",
-     "year": 2023,
-     "url": "https://wtmc.org.nz/trip-report/around-the-mountain-circuit-egmont-national-park/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Mountain House Shelter Working Party",
-     "date": "2022-04-11",
-     "year": 2022,
-     "url": "https://wtmc.org.nz/trip-report/mountain-house-shelter-working-party/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Mountainless Snow",
-     "date": "2022-04-11",
-     "year": 2022,
-     "url": "https://wtmc.org.nz/trip-report/mountainless-snow/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
      "title": "Dun Mountain, Little Twin, Dew Lakes, Mt Richmond FP, 25 Jul 2021",
      "date": null,
      "year": 2021,
@@ -84936,11 +84863,20 @@
      "about": true
     },
     {
-     "title": "Angelus Hut & Mountain - 24 & 25 July 2004",
-     "date": "2004-07-25",
-     "year": 2004,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=968:angelus-hut-mountain-24-25-july-2004&catid=9",
-     "about": true
+     "title": "Dun Mountain",
+     "date": "2014-02-09",
+     "year": 2014,
+     "url": "https://wtmc.org.nz/trip-report/dun-mountain/",
+     "about": true,
+     "club": "WTMC"
+    },
+    {
+     "title": "Nelson mountain bike trip",
+     "date": "2021-06-28",
+     "year": 2021,
+     "url": "https://wtmc.org.nz/trip-report/nelson-mountain-bike-trip/",
+     "about": false,
+     "club": "WTMC"
     }
    ]
   },
@@ -86398,34 +86334,6 @@
    "doc": null,
    "reports": [
     {
-     "title": "Heartbreak ridge Browning hut circuit, Mt Richmond FP, 5 Mar 2023",
-     "date": null,
-     "year": 2023,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=771:heartbreak-ridge-browning-hut-circuit,-mt-richmond-fp,-5-mar-2023&catid=9",
-     "about": true
-    },
-    {
-     "title": "Hacket Browning, Mt Richmond FP, 24 Jul 2022",
-     "date": null,
-     "year": 2022,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=697:hacket-browning,-mt-richmond-fp,-24-jul-2022&catid=9",
-     "about": true
-    },
-    {
-     "title": "Browning Hut, Mt Richmond FP, 16 May 2021",
-     "date": "2021-05-16",
-     "year": 2021,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=609:browning-hut,-mt-richmond-fp,-16-may-2021&catid=9",
-     "about": true
-    },
-    {
-     "title": "Browning Hut & Totara Saddle, Mt Richmond FP, 2 Aug 2020",
-     "date": null,
-     "year": 2020,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=547:browning-hut-totara-saddle,-mt-richmond-fp,-2-aug-2020&catid=9",
-     "about": true
-    },
-    {
      "title": "Mount Brown Hut, Hokitika, 10 Oct 2015",
      "date": null,
      "year": 2015,
@@ -86433,33 +86341,11 @@
      "about": true
     },
     {
-     "title": "Hacket–Browning Huts Loop, Mount Richmond FP, 5 July 2014",
-     "date": "2014-07-05",
-     "year": 2014,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=404:hacket–browning-huts-loop,-mount-richmond-fp,-5-july-2014&catid=9",
-     "about": true
-    },
-    {
-     "title": "Browning Hut to Rocks Hut – Mt Richmond FP, 5-6 Oct 2013",
-     "date": null,
-     "year": 2013,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=435:browning-hut-to-rocks-hut-–-mt-richmond-fp,-5-6-oct-2013&catid=9",
-     "about": true
-    },
-    {
-     "title": "Hacket–Browning Huts – Mt Richmond FP, 9 Apr 2012",
+     "title": "Brown Hill – Kahurangi NP, 18-19 Feb 2012",
      "date": null,
      "year": 2012,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=506:hacket–browning-huts-–-mt-richmond-fp,-9-apr-2012&catid=9",
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=520:brown-hill-–-kahurangi-np,-18-19-feb-2012&catid=9",
      "about": true
-    },
-    {
-     "title": "Pelorus Track – Mt Richmond Forest Park",
-     "date": "2026-01-08",
-     "year": 2026,
-     "url": "https://wtmc.org.nz/trip-report/pelorus-track-mt-richmond-forest-park/",
-     "about": false,
-     "club": "WTMC"
     },
     {
      "title": "Pāua Hut Family Trip – Remutaka Forest Park",
@@ -88625,14 +88511,6 @@
      "club": "WTMC"
     },
     {
-     "title": "Jam Hut – with real jam and marshmallows",
-     "date": "2023-10-24",
-     "year": 2023,
-     "url": "https://wtmc.org.nz/trip-report/jam-hut-with-real-jam-and-marshmallows/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
      "title": "Cathedral Rocks Climbing",
      "date": "2021-06-28",
      "year": 2021,
@@ -89688,14 +89566,6 @@
      "date": "2024-06-03",
      "year": 2024,
      "url": "https://wtmc.org.nz/trip-report/te-matawai-hut-tararua-forest-park-2/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
-     "title": "Hanging out in the Hopkins wishing I had a helicopter…",
-     "date": "2022-04-11",
-     "year": 2022,
-     "url": "https://wtmc.org.nz/trip-report/hanging-out-in-the-hopkins-wishing-i-had-a-helicopter/",
      "about": false,
      "club": "WTMC"
     },
@@ -93372,26 +93242,11 @@
      "about": true
     },
     {
-     "title": "Cullen Creek Crossover / Waikakaho Walkway, Mt Richmond FP, 3 Jun 2023",
-     "date": null,
-     "year": 2023,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=782:cullen-creek-crossover-waikakaho-walkway,-marlborough-sounds,-3-jun-2023&catid=9",
-     "about": true
-    },
-    {
      "title": "Takaka Hill Walkway and Harwoods Hole, Abel Tasman NP, 8 Jan 2022",
      "date": null,
      "year": 2022,
      "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=661:takaka-hill-walkway-and-harwoods-hole,-abel-tasman-np,-8-jan-2022&catid=9",
      "about": true
-    },
-    {
-     "title": "Neill Forks via Makaka Spur",
-     "date": "2021-06-28",
-     "year": 2021,
-     "url": "https://wtmc.org.nz/trip-report/neill-forks-via-makaka-spur/",
-     "about": true,
-     "club": "WTMC"
     },
     {
      "title": "Takaka Hill Walkway - 22 Sept 2019",
@@ -93430,20 +93285,19 @@
      "club": "WTMC"
     },
     {
-     "title": "Paekākāriki Escarpment",
-     "date": "2025-04-27",
-     "year": 2025,
-     "url": "https://wtmc.org.nz/trip-report/paekakariki-escarpment/",
+     "title": "Getting away from the crowds on the Abel Tasman Inland Track",
+     "date": "2021-06-28",
+     "year": 2021,
+     "url": "https://wtmc.org.nz/trip-report/getting-away-from-the-crowds-on-the-abel-tasman-inland-track/",
      "about": false,
      "club": "WTMC"
     },
     {
-     "title": "Te Araroa walkway – Paekakariki Escarpment",
-     "date": "2025-04-27",
-     "year": 2025,
-     "url": "https://wtmc.org.nz/trip-report/te-araroa-walkway-paekakariki-escarpment/",
-     "about": false,
-     "club": "WTMC"
+     "title": "Starlight Cave, Takaka Hill - 4 Mar 2019",
+     "date": null,
+     "year": 2019,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=30:starlight-cave,-takaka-hill-4-mar-2019&catid=9",
+     "about": false
     }
    ]
   },
@@ -104845,14 +104699,6 @@
      "club": "WTMC"
     },
     {
-     "title": "South Ohau Hut via Blackwater Stream and Butcher Creek",
-     "date": "2014-02-28",
-     "year": 2014,
-     "url": "https://wtmc.org.nz/trip-report/south-ohau-hut-via-blackwater-stream-and-butcher-creek/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
      "title": "Awatere Hut – Ruahine Forest Park",
      "date": "2025-11-23",
      "year": 2025,
@@ -104873,6 +104719,14 @@
      "date": "2022-08-24",
      "year": 2022,
      "url": "https://wtmc.org.nz/trip-report/matariki-weekend-trip-to-kawekas/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "See-the-Saw Soaring into the Sky",
+     "date": "2019-09-23",
+     "year": 2019,
+     "url": "https://wtmc.org.nz/trip-report/see-the-saw-soaring-into-the-sky/",
      "about": false,
      "club": "WTMC"
     }
@@ -105288,38 +105142,6 @@
    "doc": null,
    "reports": [
     {
-     "title": "Mt McKerrow – Remutaka Forest Park",
-     "date": "2024-07-16",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/mt-mckerrow-remutaka-forest-park/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Mt McKerrow",
-     "date": "2022-04-11",
-     "year": 2022,
-     "url": "https://wtmc.org.nz/trip-report/mt-mckerrow/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "A trifle easy (medium) weekend (Paua Hut via Mt McKerrow)",
-     "date": "2014-01-22",
-     "year": 2014,
-     "url": "https://wtmc.org.nz/trip-report/a-trifle-easy-medium-weekend-paua-hut-via-mt-mckerrow/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Madness and Bananagrams on Mt Matthews",
-     "date": "2026-01-08",
-     "year": 2026,
-     "url": "https://wtmc.org.nz/trip-report/madness-and-bananagrams-on-mt-matthews/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
      "title": "Holy Cupola!",
      "date": "2024-04-24",
      "year": 2024,
@@ -105328,10 +105150,18 @@
      "club": "WTMC"
     },
     {
-     "title": "Turere Waterfall – Remutaka Forest Park",
-     "date": "2024-02-27",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/turere-falls-adventure/",
+     "title": "Traversing Travers, konquering Kehu",
+     "date": "2021-06-28",
+     "year": 2021,
+     "url": "https://wtmc.org.nz/trip-report/traversing-travers-konquering-kehu/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Angelus",
+     "date": "2021-06-28",
+     "year": 2021,
+     "url": "https://wtmc.org.nz/trip-report/angelus/",
      "about": false,
      "club": "WTMC"
     }
@@ -109419,16 +109249,7 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": [
-    {
-     "title": "Across the Paparoa Range for Matariki",
-     "date": "2026-07-30",
-     "year": 2026,
-     "url": "https://wtmc.org.nz/trip-report/paparoa-range-matariki-weekend-trip-report/",
-     "about": false,
-     "club": "WTMC"
-    }
-   ]
+   "reports": null
   },
   {
    "id": 7747573426,
@@ -112975,16 +112796,7 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": [
-    {
-     "title": "Mt Potts and Dogs Range – frozen boots and bobsleds",
-     "date": "2026-01-08",
-     "year": 2026,
-     "url": "https://wtmc.org.nz/trip-report/mt-potts-and-dogs-range-frozen-boots-and-bobsleds/",
-     "about": false,
-     "club": "WTMC"
-    }
-   ]
+   "reports": null
   },
   {
    "id": 2966757365,
@@ -113732,14 +113544,6 @@
      "club": "WTMC"
     },
     {
-     "title": "South Ohau Hut via Blackwater Stream and Butcher Creek",
-     "date": "2014-02-28",
-     "year": 2014,
-     "url": "https://wtmc.org.nz/trip-report/south-ohau-hut-via-blackwater-stream-and-butcher-creek/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
      "title": "Awatere Hut – Ruahine Forest Park",
      "date": "2025-11-23",
      "year": 2025,
@@ -113760,6 +113564,14 @@
      "date": "2022-08-24",
      "year": 2022,
      "url": "https://wtmc.org.nz/trip-report/matariki-weekend-trip-to-kawekas/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "See-the-Saw Soaring into the Sky",
+     "date": "2019-09-23",
+     "year": 2019,
+     "url": "https://wtmc.org.nz/trip-report/see-the-saw-soaring-into-the-sky/",
      "about": false,
      "club": "WTMC"
     }
@@ -115132,7 +114944,16 @@
     "alerts": [],
     "others": []
    },
-   "reports": null
+   "reports": [
+    {
+     "title": "A speedy visit to the largest rata you’ll ever see: the Karapoti Rata",
+     "date": "2023-06-26",
+     "year": 2023,
+     "url": "https://wtmc.org.nz/trip-report/a-speedy-visit-to-the-largest-rata-youll-ever-see-the-karapoti-rata/",
+     "about": true,
+     "club": "WTMC"
+    }
+   ]
   },
   {
    "id": 3310867579,
@@ -116794,13 +116615,6 @@
      "url": "https://wtmc.org.nz/trip-report/cone-to-tutuwai/",
      "about": true,
      "club": "WTMC"
-    },
-    {
-     "title": "Robert Ridge - scones with views!, Nelson Lakes NP, 2 Nov 2025",
-     "date": null,
-     "year": 2025,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=905:robert-ridge-scones-with-views-,-nelson-lakes-np,-2-nov-2025&catid=9",
-     "about": false
     }
    ]
   },
@@ -121883,16 +121697,7 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": [
-    {
-     "title": "Queen Charlotte Track – Marlborough Sounds",
-     "date": "2024-01-25",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/queen-charlotte-track-marlborough-sounds-2/",
-     "about": false,
-     "club": "WTMC"
-    }
-   ]
+   "reports": null
   },
   {
    "id": 3324057163,
@@ -122472,7 +122277,80 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": null
+   "reports": [
+    {
+     "title": "Red Hills Ridge",
+     "date": "2024-02-27",
+     "year": 2024,
+     "url": "https://wtmc.org.nz/trip-report/red-hills-ridge/",
+     "about": true,
+     "club": "WTMC"
+    },
+    {
+     "title": "Red Hills Plateau, 15th Oct 2021",
+     "date": null,
+     "year": 2021,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=644:red-hills-plateau,-15th-oct-2021&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hills Hut, Mt Richmond Forest Park - 4 Mar 2018",
+     "date": null,
+     "year": 2018,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=185:red-hills-hut-mt-richmond-forest-park-4-mar-2018&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hill, Mt Richmond Forest Park, 10-12 June 2017",
+     "date": "2017-06-12",
+     "year": 2017,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=281:red-hill-mt-richmond-forest-park-10-12-june-2017&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hills, Mt Richmond Forest Park, 2 May 2017",
+     "date": "2017-05-02",
+     "year": 2017,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=294:red-hills-mt-richmond-forest-park-2-may-2017&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hills–Beeby’s Knob circuit – Mt Richmond FP, 17 Aug 2014",
+     "date": null,
+     "year": 2014,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=389:red-hills-beeby-s-knob-circuit-mt-richmond-fp-17-aug-2014&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hills Hut – Mt Richmond FP, 29 Mar 2014",
+     "date": null,
+     "year": 2014,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=409:red-hills-hut-–-mt-richmond-fp,-29-mar-2014&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hills Traverse #2 – Mt Richmond FP, Easter 2012",
+     "date": null,
+     "year": 2012,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=507:red-hills-traverse-2-–-mt-richmond-fp,-easter-2012&catid=9",
+     "about": true
+    },
+    {
+     "title": "Hunters Hut / Red Hill – Labour Weekend, 25 to 27 October 2003",
+     "date": "2003-10-27",
+     "year": 2003,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=925:hunters-hut-red-hill-–-labour-weekend,-25-to-27-october-2003&catid=9",
+     "about": true
+    },
+    {
+     "title": "Richmond Range – I want me money back",
+     "date": "2024-02-27",
+     "year": 2024,
+     "url": "https://wtmc.org.nz/trip-report/i-want-me-money-back/",
+     "about": false,
+     "club": "WTMC"
+    }
+   ]
   },
   {
    "id": 3334855097,
@@ -125773,24 +125651,7 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": [
-    {
-     "title": "Taputeranga Island – 17½m in 27s",
-     "date": "2025-01-04",
-     "year": 2025,
-     "url": "https://wtmc.org.nz/trip-report/taputeranga-17%c2%bdm-in-27s/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Makara Beach to Owhiro Bay (Red Rocks)",
-     "date": "2024-09-16",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/makara-beach-to-owhiro-ohiro-bay/",
-     "about": false,
-     "club": "WTMC"
-    }
-   ]
+   "reports": null
   },
   {
    "id": 10680003261,
@@ -125844,24 +125705,7 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": [
-    {
-     "title": "Five passes (Mount Aspiring National Park)",
-     "date": "2025-01-26",
-     "year": 2025,
-     "url": "https://wtmc.org.nz/trip-report/five-passes-mount-aspiring-national-park/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
-     "title": "The Five Passes",
-     "date": "2021-06-28",
-     "year": 2021,
-     "url": "https://wtmc.org.nz/trip-report/the-five-passes/",
-     "about": false,
-     "club": "WTMC"
-    }
-   ]
+   "reports": null
   },
   {
    "id": 9003057074,
@@ -128013,24 +127857,7 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": [
-    {
-     "title": "Five passes (Mount Aspiring National Park)",
-     "date": "2025-01-26",
-     "year": 2025,
-     "url": "https://wtmc.org.nz/trip-report/five-passes-mount-aspiring-national-park/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
-     "title": "The Five Passes",
-     "date": "2021-06-28",
-     "year": 2021,
-     "url": "https://wtmc.org.nz/trip-report/the-five-passes/",
-     "about": false,
-     "club": "WTMC"
-    }
-   ]
+   "reports": null
   },
   {
    "id": 8803954928,
@@ -128456,24 +128283,7 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": [
-    {
-     "title": "Five passes (Mount Aspiring National Park)",
-     "date": "2025-01-26",
-     "year": 2025,
-     "url": "https://wtmc.org.nz/trip-report/five-passes-mount-aspiring-national-park/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
-     "title": "The Five Passes",
-     "date": "2021-06-28",
-     "year": 2021,
-     "url": "https://wtmc.org.nz/trip-report/the-five-passes/",
-     "about": false,
-     "club": "WTMC"
-    }
-   ]
+   "reports": null
   },
   {
    "id": 3324061960,
@@ -128909,7 +128719,80 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": null
+   "reports": [
+    {
+     "title": "Red Hills Ridge",
+     "date": "2024-02-27",
+     "year": 2024,
+     "url": "https://wtmc.org.nz/trip-report/red-hills-ridge/",
+     "about": true,
+     "club": "WTMC"
+    },
+    {
+     "title": "Red Hills Plateau, 15th Oct 2021",
+     "date": null,
+     "year": 2021,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=644:red-hills-plateau,-15th-oct-2021&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hills Hut, Mt Richmond Forest Park - 4 Mar 2018",
+     "date": null,
+     "year": 2018,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=185:red-hills-hut-mt-richmond-forest-park-4-mar-2018&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hill, Mt Richmond Forest Park, 10-12 June 2017",
+     "date": "2017-06-12",
+     "year": 2017,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=281:red-hill-mt-richmond-forest-park-10-12-june-2017&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hills, Mt Richmond Forest Park, 2 May 2017",
+     "date": "2017-05-02",
+     "year": 2017,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=294:red-hills-mt-richmond-forest-park-2-may-2017&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hills–Beeby’s Knob circuit – Mt Richmond FP, 17 Aug 2014",
+     "date": null,
+     "year": 2014,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=389:red-hills-beeby-s-knob-circuit-mt-richmond-fp-17-aug-2014&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hills Hut – Mt Richmond FP, 29 Mar 2014",
+     "date": null,
+     "year": 2014,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=409:red-hills-hut-–-mt-richmond-fp,-29-mar-2014&catid=9",
+     "about": true
+    },
+    {
+     "title": "Red Hills Traverse #2 – Mt Richmond FP, Easter 2012",
+     "date": null,
+     "year": 2012,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=507:red-hills-traverse-2-–-mt-richmond-fp,-easter-2012&catid=9",
+     "about": true
+    },
+    {
+     "title": "Hunters Hut / Red Hill – Labour Weekend, 25 to 27 October 2003",
+     "date": "2003-10-27",
+     "year": 2003,
+     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=925:hunters-hut-red-hill-–-labour-weekend,-25-to-27-october-2003&catid=9",
+     "about": true
+    },
+    {
+     "title": "Richmond Range – I want me money back",
+     "date": "2024-02-27",
+     "year": 2024,
+     "url": "https://wtmc.org.nz/trip-report/i-want-me-money-back/",
+     "about": false,
+     "club": "WTMC"
+    }
+   ]
   },
   {
    "id": 3310867576,
@@ -130757,14 +130640,6 @@
      "club": "WTMC"
     },
     {
-     "title": "Hauhungatahi – the accessible wilderness",
-     "date": "2024-06-02",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/hauhungatahi-the-accessible-wilderness/",
-     "about": false,
-     "club": "WTMC"
-    },
-    {
      "title": "Rock climbing at Kawakawa Bay",
      "date": "2022-04-11",
      "year": 2022,
@@ -130997,29 +130872,7 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": [
-    {
-     "title": "Mt Takorika, Marlborough Sounds, 24 August 2024",
-     "date": "2024-08-24",
-     "year": 2024,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=847:mt-takorika,-marlborough-sounds,-24-august-2024&catid=9",
-     "about": true
-    },
-    {
-     "title": "Mt. Takorika Tramp, 23 October 2021",
-     "date": "2021-10-23",
-     "year": 2021,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=642:mt-takorika-tramp,-23-october-2021&catid=9",
-     "about": true
-    },
-    {
-     "title": "Mount Takorika, Havelock, Marlborough, 26 Jan 2013",
-     "date": null,
-     "year": 2013,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=462:mount-takorika,-havelock,-marlborough,-26-jan-2013&catid=9",
-     "about": true
-    }
-   ]
+   "reports": null
   },
   {
    "id": 10680003246,
@@ -131697,34 +131550,10 @@
    "doc": null,
    "reports": [
     {
-     "title": "Crawling around Tapokopoko",
-     "date": "2026-01-08",
-     "year": 2026,
-     "url": "https://wtmc.org.nz/trip-report/crawling-around-tapokopoko/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "A four seasons Easter around Mount Ruapehu – Round the Mountain Track: Tongariro National Park",
-     "date": "2024-04-07",
-     "year": 2024,
-     "url": "https://wtmc.org.nz/trip-report/a-four-seasons-easter-around-mount-ruapehu/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
      "title": "Round the Mountain Track – Tongariro National Park",
      "date": "2024-02-25",
      "year": 2024,
      "url": "https://wtmc.org.nz/trip-report/round-the-mountain-track-tongariro-national-park/",
-     "about": true,
-     "club": "WTMC"
-    },
-    {
-     "title": "Around the Mountain Circuit – Egmont National Park",
-     "date": "2023-05-29",
-     "year": 2023,
-     "url": "https://wtmc.org.nz/trip-report/around-the-mountain-circuit-egmont-national-park/",
      "about": true,
      "club": "WTMC"
     },
@@ -131737,19 +131566,12 @@
      "club": "WTMC"
     },
     {
-     "title": "Snow-related fun around Tongariro",
-     "date": "2021-06-28",
-     "year": 2021,
-     "url": "https://wtmc.org.nz/trip-report/snow-related-fun-around-tongariro/",
+     "title": "Ruapehu Round-the-Mountain",
+     "date": "2014-11-16",
+     "year": 2014,
+     "url": "https://wtmc.org.nz/trip-report/ruapehu-round-the-mountain/",
      "about": true,
      "club": "WTMC"
-    },
-    {
-     "title": "Around the Raglan Ranges, Marlborough, 23 Oct 2015",
-     "date": null,
-     "year": 2015,
-     "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=764:around-the-raglan-ranges,-marlborough,-23-oct-2015&catid=9",
-     "about": true
     },
     {
      "title": "Round Lake - 17-18 January 2004",
@@ -131757,6 +131579,30 @@
      "year": 2004,
      "url": "https://live.nelsontrampingclub.org.nz/trip-reports?view=article&id=934:round-lake-17-18-january-2004&catid=9",
      "about": true
+    },
+    {
+     "title": "Puke Ariki (Haywards Korokoro Traverse) – Belmont Regional Park",
+     "date": "2025-04-27",
+     "year": 2025,
+     "url": "https://wtmc.org.nz/trip-report/puke-ariki-haywards-korokoro-traverse-belmont-regional-park/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "A four seasons Easter around Mount Ruapehu – Round the Mountain Track: Tongariro National Park",
+     "date": "2024-04-07",
+     "year": 2024,
+     "url": "https://wtmc.org.nz/trip-report/a-four-seasons-easter-around-mount-ruapehu/",
+     "about": false,
+     "club": "WTMC"
+    },
+    {
+     "title": "Whakapapa Day walks – Tongariro National Park",
+     "date": "2023-11-26",
+     "year": 2023,
+     "url": "https://wtmc.org.nz/trip-report/whakapapa-day-walks-tongariro-national-park/",
+     "about": false,
+     "club": "WTMC"
     }
    ]
   },
@@ -132743,16 +132589,7 @@
     "elevation_source": "LINZ NZ 8m DEM via OpenTopoData"
    },
    "doc": null,
-   "reports": [
-    {
-     "title": "Aoraki Mount Cook",
-     "date": "2021-06-28",
-     "year": 2021,
-     "url": "https://wtmc.org.nz/trip-report/aoraki-mount-cook/",
-     "about": false,
-     "club": "WTMC"
-    }
-   ]
+   "reports": null
   },
   {
    "id": 6564277413,
@@ -133458,5 +133295,5 @@
   }
  ],
  "doc_checked": "2026-09-10 16:53",
- "reports_checked": "2026-09-12 10:24"
+ "reports_checked": "2026-12-02 09:47"
 }

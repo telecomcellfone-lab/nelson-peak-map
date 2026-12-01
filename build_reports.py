@@ -27,6 +27,7 @@ import io
 import os
 import re
 import time
+import unicodedata
 import html
 import urllib.request
 
@@ -45,7 +46,8 @@ MONTHS = ("january february march april may june july august september "
 GENERIC = {"mount", "mt", "the", "peak", "hill", "range", "point", "rock",
            "saddle", "spur", "knob", "top", "col", "pass", "creek", "river",
            "valley", "lake", "bay", "hut", "track", "north", "south", "east",
-           "west", "big", "little", "old", "new", "upper", "lower"}
+           "west", "big", "little", "old", "new", "upper", "lower",
+           "mountain"}
 
 
 def fetch_index(refresh=False):
@@ -143,7 +145,7 @@ OTHER_FEATURE = re.compile(
 
 def names_another_feature(low, words, peak_name):
     """True when every mention of the peak's word belongs to another feature."""
-    own = set(re.sub(r"[^a-z ]", " ", peak_name.lower()).split())
+    own = set(re.sub(r"[^a-z ]", " ", fold(peak_name).lower()).split())
     for w in words:
         for m in re.finditer(re.escape(w) + r"(?:'?s)?", low):
             tail = low[m.end():m.end() + 20].strip()
@@ -154,16 +156,48 @@ def names_another_feature(low, words, peak_name):
     return True
 
 
+def fold(text):
+    """Strip macrons and other accents: "Kākāpō" becomes "kakapo".
+
+    Without this, a name like Kākāpō Peak was cut to "k k p" by the
+    letters-only filter in key_words, every word was too short to count, and
+    the peak was never matched to any report. Club titles and tags spell te
+    reo names both ways, so both sides are folded the same way.
+    """
+    return "".join(c for c in unicodedata.normalize("NFD", text)
+                   if not unicodedata.combining(c))
+
+
 def normalise(text):
-    """Curly quotes and dashes defeat plain matching, so flatten them."""
+    """Curly quotes, dashes and macrons defeat plain matching, so flatten them."""
+    text = fold(text)
     for ch in "’‘“”":
         text = text.replace(ch, "'")
     return text.replace(chr(0x2013), "-").replace(chr(0x2014), "-")
 
 
+def has_word(w, text):
+    """The whole word, not a piece of a longer one.
+
+    "kaka" must not match inside "Takaka" or "Paekakariki", and "rata" must
+    not match inside "Karamea". A trailing "s" or "'s" is still allowed.
+    """
+    return re.search(r"(?<![a-z])" + re.escape(w) + r"(?:'?s)?(?![a-z])", text) is not None
+
+
 def key_words(name):
-    return {w for w in re.sub(r"[^a-z0-9 ]", " ", name.lower()).split()
-            if w not in GENERIC and len(w) > 3}
+    """The distinctive words of a peak name, to look for in report titles.
+
+    Short words such as "red" or "dun" match far too much on their own, so
+    a name with no long distinctive word is matched as a whole phrase
+    instead: "red hill", "dun mountain". "Mount" and "Mt" are dropped first.
+    """
+    words = re.sub(r"[^a-z0-9 ]", " ", fold(name).lower()).split()
+    long_ = {w for w in words if w not in GENERIC and len(w) > 3}
+    if long_:
+        return long_
+    phrase = " ".join(w for w in words if w not in ("mount", "mt"))
+    return {phrase} if " " in phrase else set()
 
 
 def main():
@@ -189,10 +223,10 @@ def main():
         hits = []
         for r in reports:
             low = normalise(r["title"].lower())
-            if not all(w in low for w in words):
+            if not all(has_word(w, low) for w in words):
                 continue
             destination = first_chunk(low)
-            about = (all(w in destination for w in words)
+            about = (all(has_word(w, destination) for w in words)
                      and not only_a_park_name(low, words)
                      and not names_another_feature(low, words, p["name"]))
             hits.append(dict(r, about=about))
