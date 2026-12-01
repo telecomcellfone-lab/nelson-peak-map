@@ -110,12 +110,44 @@ King at LINZ confirmed there is no raster export yet, it is on their backlog.
 
 ## Trip reports
 
-Two club archives, 119 of the 209 peaks covered.
+Two clubs, 112 of the 209 peaks covered.
 
 | Club | Reports | Notes |
 |---|---|---|
 | Nelson Tramping Club | 688, from 2003 | whole index on one page |
-| Wellington TMC | 1,107 | paginated, and each entry is tagged with the places it visited |
+| Wellington TMC, club site | 1,107 | paginated, and each entry is tagged with the places it visited |
+| Wellington TMC, report database | 3,261, from 1909 | reports.wtmc.org.nz. Most reports are pinned to a named place with coordinates |
+
+### The WTMC database
+
+`build_wtmc_db.py` reads reports.wtmc.org.nz, which robots.txt allows. It
+takes the full list from `timeline.html` and the pinned places from
+`map-data.js`, then reads the tags of the 480 reports pinned in or near the
+top of the South, one request every 1.5 seconds. Only titles, dates, places,
+tags and links are kept, and the reads are cached.
+
+`build_club_reports.py` then merges it with the club site. 1,097 reports are
+on both, and each is kept once, with the database link and both sets of tags.
+The year is left out when pairing them, because the club site dates a report
+by when it was posted.
+
+The database adds two kinds of match on top of names and tags:
+
+* **Pinned near the summit.** A trip pinned to a place within 1.5 km of the top,
+  such as a hut on the ridge, is listed as passed through.
+* **Pinned to the peak by name.** A pin with the peak's own name within 10 km
+  counts as a report about the peak.
+
+Pins that stand for a whole park, track or range are ignored for this.
+
+It also removes wrong matches. A title or tag that names the peak no longer
+counts when the club pinned that trip more than 50 km away, or filed it under
+a region outside the top of the South. That cleared out a lot of North Island
+trips: Mount Richards had been showing Waiopehu Hut trips in the Tararua, and
+Deadman Hill had been showing Deadman's Track in the Ruahine.
+
+Net effect for WTMC: 40 peaks gained reports, 15 of them their first, and
+27 peaks lost matches, nearly all of them trips somewhere else.
 
 Wellington's place tags are the useful part. A trip tagged with every hut, spur
 and range it touched turns up under peaks its title never names, which is why

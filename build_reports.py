@@ -47,7 +47,7 @@ GENERIC = {"mount", "mt", "the", "peak", "hill", "range", "point", "rock",
            "saddle", "spur", "knob", "top", "col", "pass", "creek", "river",
            "valley", "lake", "bay", "hut", "track", "north", "south", "east",
            "west", "big", "little", "old", "new", "upper", "lower",
-           "mountain"}
+           "mountain", "flat", "flats"}
 
 
 def fetch_index(refresh=False):

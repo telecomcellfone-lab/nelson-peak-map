@@ -26,3 +26,5 @@ basemaps-key.local.json
 data/doc_hut_cache.json
 data/trip_reports_raw.html
 data/club_reports.json
+data/wtmc_db_cache.json
+data/wtmc_db_reports.json

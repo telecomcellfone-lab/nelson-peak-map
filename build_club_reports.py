@@ -48,15 +48,64 @@ import html
 import urllib.request
 import urllib.parse
 
-from build_data import SSL_CTX, DATA, log
+from build_data import SSL_CTX, DATA, haversine_m, log
 from build_reports import (parse_date, key_words, has_word, first_chunk,
                            only_a_park_name, names_another_feature,
-                           normalise)
+                           normalise, fold)
 
 UA = ("Mozilla/5.0 (compatible; nelson-peak-map/0.6; "
       "personal, non-commercial hiking planner)")
 PAUSE = 1.5
 CACHE = os.path.join(DATA, "club_reports.json")
+# The full WTMC database, written by build_wtmc_db.py. Optional.
+WTMC_DB = os.path.join(DATA, "wtmc_db_reports.json")
+
+# A trip pinned to a place this close to a summit went near the top.
+PLACE_NEAR_M = 1500
+# A pinned place with the peak's own name counts out to here, because the
+# database sometimes pins a peak trip to the hut it started from.
+PLACE_NAMED_M = 10000
+# A title that names the peak, on a trip pinned only to places further away
+# than this, is about somewhere else with the same name.
+ELSEWHERE_M = 50000
+# Some pins stand for a whole park, track or range rather than a spot, and
+# say nothing about which summit the trip went near.
+AREA_PIN = re.compile(r"\b(national park|forest park|conservation|track|walkway|"
+                      r"circuit|great walk|sounds|range|ranges|expedition|trip)\b")
+# Reports kept per peak.
+PER_PEAK = 15
+
+
+def title_key(r):
+    # The club site dates a report by when it was posted, the database by
+    # when the trip happened, so the year is left out of the match.
+    return re.sub(r"[^a-z0-9]", "", fold(r["title"]).lower())
+
+
+def load_wtmc_db(reports):
+    """Merge in the database. Where a report is on both sites, keep one copy,
+    with the database link and the tags from both."""
+    if not os.path.exists(WTMC_DB):
+        log("No %s, so only the club site is matched. Run build_wtmc_db.py."
+            % os.path.basename(WTMC_DB))
+        return reports
+    db = json.load(io.open(WTMC_DB, encoding="utf-8"))
+    by_key = {}
+    for r in db:
+        by_key.setdefault(title_key(r), r)
+    out, dupes = list(db), 0
+    for r in reports:
+        twin = by_key.get(title_key(r)) if r.get("short") == "WTMC" else None
+        if twin:
+            twin["tags"] = sorted(set(twin.get("tags") or []) | set(r.get("tags") or []))
+            if not twin.get("date"):
+                twin["date"] = r.get("date")
+            dupes += 1
+        else:
+            out.append(r)
+    log("Added %d reports from the WTMC database. %d were already on the club "
+        "site and are kept once." % (len(db), dupes))
+    return out
 
 SOURCES = [
     {
@@ -209,31 +258,58 @@ def main():
     if not os.path.exists(peaks_file):
         peaks_file = os.path.join(DATA, "peaks.public.json")
 
+    reports = load_wtmc_db(reports)
+
     log("")
     log("Matching to summits")
     matches = {}
     peaks = json.load(io.open(peaks_file, encoding="utf-8"))["peaks"]
+    by_place = 0
     for p in peaks:
         words = key_words(p["name"])
-        if not words:
-            continue
         hits = []
         for r in reports:
             low = normalise(r["title"].lower())
             tags = normalise(" | ".join(r.get("tags") or []).lower())
-            in_title = all(has_word(w, low) for w in words)
-            in_tags = all(has_word(w, tags) for w in words)
-            if not (in_title or in_tags):
+            in_title = bool(words) and all(has_word(w, low) for w in words)
+            in_tags = bool(words) and all(has_word(w, tags) for w in words)
+
+            # Where the trip is pinned on the database map, if it is.
+            places = r.get("places") or []
+            gaps = [(haversine_m(p["lat"], p["lon"], la, lo), nm)
+                    for (nm, la, lo) in places
+                    if not AREA_PIN.search(fold(nm).lower())]
+            named_place = bool(words) and any(
+                g <= PLACE_NAMED_M and all(has_word(w, normalise(nm.lower()))
+                                           for w in words)
+                for g, nm in gaps)
+            near_place = any(g <= PLACE_NEAR_M for g, _ in gaps)
+
+            # Same name, different place: a trip pinned only far away, or
+            # filed by the club under a region outside the top of the South.
+            if (in_title or in_tags) and not named_place and (
+                    (gaps and min(g for g, _ in gaps) > ELSEWHERE_M)
+                    or r.get("top_of_south") is False):
                 continue
-            # A title match means the trip was named for this place. A tag
-            # match means the trip passed through it, which is still worth
-            # reading but is not a report of that climb.
-            about = in_title and all(has_word(w, first_chunk(low)) for w in words)                 and not only_a_park_name(low, words)                 and not names_another_feature(low, words, p["name"])
+            if not (in_title or in_tags or named_place or near_place):
+                continue
+
+            # A title match means the trip was named for this place. A place
+            # pin with the peak's own name means the same. A tag or a nearby
+            # pin means the trip passed through, which is still worth reading
+            # but is not a report of that climb.
+            about = (in_title and all(has_word(w, first_chunk(low)) for w in words)
+                     and not only_a_park_name(low, words)
+                     and not names_another_feature(low, words, p["name"])) \
+                or named_place
+            if not (in_title or in_tags):
+                by_place += 1
             hits.append(dict(r, about=about))
         if hits:
             hits.sort(key=lambda r: (r["about"], r["year"] or 0), reverse=True)
-            matches[p["id"]] = hits[:6]
-    log("   %d peaks picked up a club report" % len(matches))
+            matches[p["id"]] = hits[:PER_PEAK]
+    log("   %d peaks picked up a club report, %d matches came from the place "
+        "a trip is pinned to rather than its name" % (len(matches), by_place))
 
     log("")
     for name in ("peaks.json", "peaks.public.json"):
@@ -257,7 +333,7 @@ def main():
                 added += 1
             merged.sort(key=lambda r: (r.get("about", True), r.get("year") or 0),
                         reverse=True)
-            p["reports"] = merged[:12]
+            p["reports"] = merged[:PER_PEAK]
         d["sources"]["club_reports"] = (
             "Trip report titles and links from " +
             ", ".join(s["club"] for s in SOURCES) +
