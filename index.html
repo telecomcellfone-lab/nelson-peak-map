@@ -111,6 +111,10 @@
         padding:2px 8px;font-size:11.5px;color:var(--ink-2)}
 
   .maplibregl-ctrl-attrib{font-size:10.5px}
+  .hover-tip .maplibregl-popup-content{padding:4px 9px;border-radius:5px;font-size:12.5px;
+    font-weight:600;color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.3);pointer-events:none}
+  .hover-tip .maplibregl-popup-content small{font-weight:400;color:var(--ink-3)}
+  .hover-tip{pointer-events:none}
   @media (max-width:820px){
     #app{flex-direction:column}
     #panel{width:100%;height:52%;border-left:none;border-top:1px solid var(--line)}
@@ -575,6 +579,7 @@ function addHome() {
   const el = document.createElement("div");
   el.style.cssText = "width:18px;height:18px;border-radius:50%;background:#1b64c4;" +
     "border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.5)";
+  el.title = "Home";
   homeMarker = new maplibregl.Marker({ element: el })
     .setLngLat([home.lon, home.lat]).addTo(map);
 }
@@ -1052,10 +1057,24 @@ map.on("style.load", async () => {
   applyFilters();
   if (home) map.jumpTo({ center: [home.lon, home.lat], zoom: 9.5 });
 
-  for (const id of ["peakPoints", "hutPoints"]) {
-    map.on("mouseenter", id, () => map.getCanvas().style.cursor = "pointer");
-    map.on("mouseleave", id, () => map.getCanvas().style.cursor = "");
-  }
+  // Hovering a dot shows its name. One small popup is reused for every dot.
+  const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false,
+                                     offset: 10, className: "hover-tip" });
+  const tipText = {
+    peakPoints: pr => `${esc(pr.name)} <small>${pr.ele} m</small>`,
+    hutPoints: pr => esc(pr.name) + (pr.status && String(pr.status).toUpperCase() !== "OPEN"
+                       ? ` <small>${esc(String(pr.status).toLowerCase())}</small>` : "")
+  };
+  const tipLayers = ["peakPoints", "hutPoints"];
+  map.on("mousemove", e => {
+    const layers = tipLayers.filter(id => map.getLayer(id) &&
+      map.getLayoutProperty(id, "visibility") !== "none");
+    const f = layers.length ? map.queryRenderedFeatures(e.point, { layers })[0] : null;
+    map.getCanvas().style.cursor = f ? "pointer" : "";
+    if (!f) { tip.remove(); return; }
+    tip.setLngLat(f.geometry.coordinates).setHTML(tipText[f.layer.id](f.properties)).addTo(map);
+  });
+  map.getCanvas().addEventListener("mouseleave", () => tip.remove());
   map.on("click", "peakPoints", e => {
     const p = DATA.peaks.find(x => x.id === e.features[0].properties.id);
     if (p) showPeak(p);
