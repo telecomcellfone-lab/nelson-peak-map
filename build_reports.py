@@ -140,7 +140,8 @@ def only_a_park_name(low, words):
 # If the matched word is always followed by one of these, it is somewhere else.
 OTHER_FEATURE = re.compile(
     r"\b(pass|river|stream|creek|valley|bay|sound|road|street|township|"
-    r"village|flat|flats|beach|lagoon|gorge|junction|bridge|township)\b")
+    r"village|flat|flats|beach|lagoon|gorge|junction|bridge|township|"
+    r"range|ranges)\b")
 
 
 def names_another_feature(low, words, peak_name):
@@ -166,6 +167,40 @@ def fold(text):
     """
     return "".join(c for c in unicodedata.normalize("NFD", text)
                    if not unicodedata.combining(c))
+
+
+# Words that make a name into a summit. "Conical Knob" and "Conical Hill" are
+# two different tops that share a word, so a title naming one is not about the
+# other. GENERIC drops these words for matching, so this puts the check back.
+SUMMIT_WORD = re.compile(r"(hill|hills|knob|knobs|peak|peaks|dome|cone|bluff|"
+                         r"rock|rocks|mount|mt|mountain|pinnacle|pinnacles)")
+
+
+def other_summit(text, words, peak_name):
+    """True when every mention of the peak's word belongs to a different top.
+
+    "Conical Hill" does not count for Conical Knob, and "Mt Richmond" does not
+    count for Richmond Hill. Only the words right beside the name are checked,
+    so "Ben Nevis, Mt Richmond FP" still counts for Ben Nevis. A peak whose
+    name has no summit word, like Lodestone, can be called "Mt Lodestone"
+    without that meaning somewhere else. Plurals count as the same word.
+    """
+    sing = lambda x: x[:-1] if x.endswith("s") and SUMMIT_WORD.fullmatch(x[:-1]) else x
+    own = {sing(x) for x in re.sub(r"[^a-z ]", " ", fold(peak_name).lower()).split()}
+    own_summit = {x for x in own if SUMMIT_WORD.fullmatch(x)}
+    if not own_summit:
+        return False
+    if own_summit & {"mt", "mount", "mountain"}:
+        own |= {"mt", "mount", "mountain"}
+    for w in words:
+        for m in re.finditer(r"(?<![a-z])" + re.escape(w) + r"(?:'?s)?(?![a-z])", text):
+            after = re.match(r"[ .]+([a-z]+)", text[m.end():])
+            before = re.search(r"([a-z]+)[ .]+$", text[:m.start()])
+            near = [sing(x.group(1)) for x in (after, before) if x]
+            summits = [x for x in near if SUMMIT_WORD.fullmatch(x)]
+            if not summits or any(x in own for x in summits):
+                return False
+    return True
 
 
 def normalise(text):
@@ -224,6 +259,8 @@ def main():
         for r in reports:
             low = normalise(r["title"].lower())
             if not all(has_word(w, low) for w in words):
+                continue
+            if other_summit(low, words, p["name"]):
                 continue
             destination = first_chunk(low)
             about = (all(has_word(w, destination) for w in words)

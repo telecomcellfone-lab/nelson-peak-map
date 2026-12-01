@@ -51,7 +51,7 @@ import urllib.parse
 from build_data import SSL_CTX, DATA, haversine_m, log
 from build_reports import (parse_date, key_words, has_word, first_chunk,
                            only_a_park_name, names_another_feature,
-                           normalise, fold)
+                           normalise, fold, other_summit)
 
 UA = ("Mozilla/5.0 (compatible; nelson-peak-map/0.6; "
       "personal, non-commercial hiking planner)")
@@ -273,6 +273,11 @@ def main():
             tags = normalise(" | ".join(r.get("tags") or []).lower())
             in_title = bool(words) and all(has_word(w, low) for w in words)
             in_tags = bool(words) and all(has_word(w, tags) for w in words)
+            # A different top that shares the word: Conical Hill, not Knob.
+            if in_title and other_summit(low, words, p["name"]):
+                in_title = False
+            if in_tags and other_summit(tags, words, p["name"]):
+                in_tags = False
 
             # Where the trip is pinned on the database map, if it is.
             places = r.get("places") or []

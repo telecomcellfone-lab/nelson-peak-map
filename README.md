@@ -110,7 +110,7 @@ King at LINZ confirmed there is no raster export yet, it is on their backlog.
 
 ## Trip reports
 
-Two clubs, 112 of the 209 peaks covered.
+Two clubs, 111 of the 209 peaks covered.
 
 | Club | Reports | Notes |
 |---|---|---|
@@ -200,6 +200,13 @@ Matching free text to peaks has these traps, all handled:
 * **Words inside words.** Matching used to look for a name anywhere in a
   title, so Mount Bell picked up "Campbell" and Cone Peak picked up "scones".
   It now needs the whole word, with an optional "s" or "'s".
+* **Different tops that share a word.** The summit words (Hill, Knob, Peak,
+  Mount) are ignored when matching, so Conical Knob was showing Conical Hill
+  trips, and the two Richmond Hills were showing Mt Richmond trips. A title
+  now does not count when the word beside the name is a different summit
+  word. A peak whose name has no summit word, like Lodestone or Ben Nevis,
+  still matches "Mt Lodestone". A trip along a range ("Richmond Range") is
+  shown as passed through rather than about the peak.
 * **Short names.** A name with no distinctive word of four or more letters,
   like Red Hill or Dun Mountain, is matched as the whole phrase.
 
