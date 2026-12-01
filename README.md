@@ -167,9 +167,52 @@ word, so "Arthur's Pass" still turns up under Mount Arthur. Titles are shown in
 full so you can see it, and reports that only mention a peak in passing are
 dimmed and labelled.
 
-## What it deliberately does not do yet
+## Filter bar
 
-**The filter bar.** Still to come.
+At the top of the panel. Every filter uses data the app already has, and the
+map, the red routes and the count all follow it. Your last choice is
+remembered in the browser.
+
+| Filter | Uses |
+|---|---|
+| Name | the peak name, accents ignored, so "manuka" finds Mānuka Hill |
+| Drive | measured drive time to the road end |
+| Height | summit height |
+| Climb | the measured climb along the red route |
+| Time, return | the same Naismith estimate the panel shows. "Over 10 h" is the multi-day set |
+| DOC grade | the official grade of the matched DOC track, or any DOC track, or none |
+| DOC alerts | whether the matched DOC track has a live alert |
+| Road access | a drive to a road end was found |
+| Public land | Herenga ā Nuku shows the summit as public |
+| Has trip reports | at least one club report names the peak |
+| Two or more ways up | the peak has another way up, see below |
+
+A peak with no measured route has no climb or time, so it drops out when
+either of those filters is set rather than being guessed into a bucket.
+
+## Other ways up
+
+The red line is one route per peak. Many peaks have more than one way up, so
+when you pick a peak the others are drawn dashed in a quieter red:
+
+* **DOC tracks** that pass within 600 m of the summit, other than the one the
+  panel already describes. On Mount Arthur that is the Ellis Basin Route and
+  the Tableland Circuit. They are named in the panel with DOC's own time and
+  grade, and named along the line when you zoom in.
+* **Other OpenStreetMap tracks**, from `build_alt_routes.py`. It walks out
+  from the summit along the track network and keeps the quickest line to each
+  other road it can reach, up to 1.3 times the red route's length (3 to 12 km).
+  Dead-end spurs, loops back to the same road end, and the red route itself
+  are left out, as are pieces under 150 m. 125 peaks have at least one.
+
+These lines are not measured for climb or time. Only the red route is.
+
+```
+python build_alt_routes.py
+```
+
+Writes `data/alt_routes.json` (about 0.2 MB) from the cached track and road
+downloads. It holds track geometry only and does not depend on where home is.
 
 ## Two MapLibre traps worth remembering
 
