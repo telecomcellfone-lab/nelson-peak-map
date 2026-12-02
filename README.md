@@ -110,7 +110,7 @@ King at LINZ confirmed there is no raster export yet, it is on their backlog.
 
 ## Trip reports
 
-Two clubs, 111 of the 209 peaks covered.
+Two clubs, 104 of the 209 peaks covered.
 
 | Club | Reports | Notes |
 |---|---|---|
@@ -208,6 +208,18 @@ Matching free text to peaks has these traps, all handled:
   word. A peak whose name has no summit word, like Lodestone or Ben Nevis,
   still matches "Mt Lodestone". A trip along a range ("Richmond Range") is
   shown as passed through rather than about the peak.
+* **Other features with the same word.** "Ellis Basin" and "Ellis Hut" are in
+  Kahurangi, 60 km from Mount Ellis in the Richmond Range. A title that only
+  names a hut, basin, lake, pass, creek or similar that shares the peak's word
+  now counts only if a DOC hut or track with that word is within 8 km of the
+  summit. A range with the peak's name ("Barnicoat Range") still counts, as
+  passed through.
+* **Peaks that share a name.** There are two Red Hills, two Richmond Hills and
+  two Mount Patriarchs. A title that names an area (Mt Richmond FP, Kahurangi,
+  Nelson Lakes, Abel Tasman, Golden Bay, Marlborough) only counts for a peak
+  inside that area.
+* **"The" names.** For The Rocks, The Needle and the like, "Parachute Rocks"
+  is a different place, so a mention with another word in front does not count.
 * **Short names.** A name with no distinctive word of four or more letters,
   like Red Hill or Dun Mountain, is matched as the whole phrase.
 

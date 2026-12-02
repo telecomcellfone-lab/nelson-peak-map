@@ -51,7 +51,8 @@ import urllib.parse
 from build_data import SSL_CTX, DATA, haversine_m, log
 from build_reports import (parse_date, key_words, has_word, first_chunk,
                            only_a_park_name, names_another_feature,
-                           normalise, fold, other_summit)
+                           normalise, fold, other_summit,
+                           feature_elsewhere, area_conflict)
 
 UA = ("Mozilla/5.0 (compatible; nelson-peak-map/0.6; "
       "personal, non-commercial hiking planner)")
@@ -278,6 +279,15 @@ def main():
                 in_title = False
             if in_tags and other_summit(tags, words, p["name"]):
                 in_tags = False
+            # Another feature with the same word, far from this peak:
+            # "Ellis Basin" is not Mount Ellis.
+            if in_title and feature_elsewhere(low, words, p):
+                in_title = False
+            if in_tags and feature_elsewhere(tags, words, p):
+                in_tags = False
+            # The title or tags say the trip was in an area this peak is not.
+            if (in_title or in_tags) and area_conflict(low + " | " + tags, p):
+                in_title = in_tags = False
 
             # Where the trip is pinned on the database map, if it is.
             places = r.get("places") or []

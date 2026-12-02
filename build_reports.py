@@ -31,7 +31,7 @@ import unicodedata
 import html
 import urllib.request
 
-from build_data import SSL_CTX, DATA, log
+from build_data import SSL_CTX, DATA, haversine_m, log
 
 INDEX = "https://live.nelsontrampingclub.org.nz/trip-reports"
 SITE = "https://live.nelsontrampingclub.org.nz"
@@ -141,7 +141,87 @@ def only_a_park_name(low, words):
 OTHER_FEATURE = re.compile(
     r"\b(pass|river|stream|creek|valley|bay|sound|road|street|township|"
     r"village|flat|flats|beach|lagoon|gorge|junction|bridge|township|"
-    r"range|ranges)\b")
+    r"range|ranges|basin|hut|huts|biv|bivvy|bivouac|lake|lakes|tarn|tarns|"
+    r"track|saddle)\b")
+
+
+# DOC huts and tracks, with where they are, to tell whether a feature that
+# shares a peak's name is near that peak. "Ellis Hut" and "Ellis Basin" are
+# in Kahurangi, 60 km from Mount Ellis in the Richmond Range.
+NEAR_FEATURE_M = 8000
+_DOC_PLACES = None
+
+
+def doc_places():
+    global _DOC_PLACES
+    if _DOC_PLACES is None:
+        _DOC_PLACES = []
+        path = os.path.join(DATA, "doc_layers.json")
+        if os.path.exists(path):
+            d = json.load(io.open(path, encoding="utf-8"))
+            for f in d["huts"]["features"] + d["tracks"]["features"]:
+                g = f.get("geometry") or {}
+                c = g.get("coordinates")
+                if not c:
+                    continue
+                if g["type"] == "Point":
+                    pts = [c]
+                elif g["type"] == "LineString":
+                    pts = c
+                else:
+                    pts = [q for part in c for q in part]
+                name = fold(f["properties"].get("name") or "").lower()
+                _DOC_PLACES.append((name, pts[::5] or pts))
+    return _DOC_PLACES
+
+
+# Club titles usually say where a trip was: "Red Hill, Mt Richmond Forest
+# Park". Two peaks can share a name, such as the Red Hill in the Richmond
+# Range and the one in Golden Bay, so a title that names an area only counts
+# for a peak inside that area. The boxes are rough, south, west, north, east.
+AREAS = [
+    (r"richmond (fp|f p|f\.p|forest|range)|mt richmond forest|mount richmond forest",
+     (-41.90, 172.95, -41.00, 173.80)),
+    (r"kahurangi", (-41.95, 171.85, -40.45, 173.00)),
+    (r"nelson lakes|st arnaud|rotoiti|rotoroa", (-42.25, 172.35, -41.60, 173.05)),
+    (r"abel tasman", (-41.10, 172.80, -40.70, 173.15)),
+    (r"golden bay|takaka|collingwood", (-41.05, 172.30, -40.45, 173.05)),
+    (r"marlborough|kaikoura|queen charlotte|pelorus|havelock|picton",
+     (-42.60, 173.25, -40.60, 174.40)),
+]
+AREA_PAD = 0.05
+
+
+def area_conflict(text, peak):
+    """True when the text names one or more areas and the peak is in none."""
+    boxes = [box for pat, box in AREAS if re.search(r"(?<![a-z])(" + pat + r")(?![a-z])", text)]
+    if not boxes:
+        return False
+    for s_, w_, n_, e_ in boxes:
+        if (s_ - AREA_PAD <= peak["lat"] <= n_ + AREA_PAD
+                and w_ - AREA_PAD <= peak["lon"] <= e_ + AREA_PAD):
+            return False
+    return True
+
+
+def feature_elsewhere(low, words, peak):
+    """True when the title only names another feature that shares the peak's
+    word ("Ellis Hut", "Arthur's Pass"), and no DOC hut or track carrying that
+    word lies within NEAR_FEATURE_M of the summit. A hut or track near the top
+    is often the way up, so those trips still show, as passed through."""
+    if not names_another_feature(low, words, peak["name"]):
+        return False
+    # A range that carries the peak's name is usually the one the peak is on
+    # ("Barnicoat Range" for Barnicoat), so that trip stays, as passed through.
+    if any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?:'?s)?\s+ranges?(?![a-z])", low)
+           for w in words):
+        return False
+    for name, pts in doc_places():
+        if all(has_word(w, name) for w in words) and any(
+                haversine_m(peak["lat"], peak["lon"], la, lo) <= NEAR_FEATURE_M
+                for (lo, la) in pts):
+            return False
+    return True
 
 
 def names_another_feature(low, words, peak_name):
@@ -176,6 +256,10 @@ SUMMIT_WORD = re.compile(r"(hill|hills|knob|knobs|peak|peaks|dome|cone|bluff|"
                          r"rock|rocks|mount|mt|mountain|pinnacle|pinnacles)")
 
 
+LINK_WORDS = {"the", "to", "via", "and", "at", "from", "on", "up", "over",
+              "of", "a", "into", "around", "above", "below", "near"}
+
+
 def other_summit(text, words, peak_name):
     """True when every mention of the peak's word belongs to a different top.
 
@@ -186,6 +270,16 @@ def other_summit(text, words, peak_name):
     without that meaning somewhere else. Plurals count as the same word.
     """
     sing = lambda x: x[:-1] if x.endswith("s") and SUMMIT_WORD.fullmatch(x[:-1]) else x
+    # "The Rocks" is a name made of a feature word. "Parachute Rocks" and
+    # "Porter Rocks" are other places, so a mention there needs nothing but
+    # a small linking word in front of it.
+    if fold(peak_name).lower().startswith("the "):
+        for w in words:
+            for m in re.finditer(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", text):
+                before = re.search(r"([a-z]+)[ .]+$", text[:m.start()])
+                if not before or before.group(1) in LINK_WORDS:
+                    return False
+        return True
     own = {sing(x) for x in re.sub(r"[^a-z ]", " ", fold(peak_name).lower()).split()}
     own_summit = {x for x in own if SUMMIT_WORD.fullmatch(x)}
     if not own_summit:
@@ -261,6 +355,8 @@ def main():
             if not all(has_word(w, low) for w in words):
                 continue
             if other_summit(low, words, p["name"]):
+                continue
+            if feature_elsewhere(low, words, p) or area_conflict(low, p):
                 continue
             destination = first_chunk(low)
             about = (all(has_word(w, destination) for w in words)
