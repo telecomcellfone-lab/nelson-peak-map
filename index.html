@@ -632,6 +632,16 @@ function profileChart(rt) {
   </svg>`;
 }
 
+// Tiny Tramper's robots.txt turns away AI crawlers, so its posts are not read
+// or indexed here. This is a plain search link that your own browser opens.
+function tinyTramper(p) {
+  const q = encodeURIComponent(p.name.replace(/^(Mount|Mt)\s+/i, ""));
+  return `<br><br>Also try <a href="https://tinytramper.com/?s=${q}" target="_blank"
+          rel="noopener">Tiny Tramper's posts on ${esc(p.name)}</a>. Its owner asks AI
+          tools not to read the site, so this map links to a search there rather
+          than listing its posts.`;
+}
+
 function prettyDate(r) {
   if (!r.date) return r.year ? String(r.year) : "date unknown";
   const parts = r.date.split("-");
@@ -773,7 +783,7 @@ function showPeak(p) {
           Worth a look as well: the <a href="https://www.waimeatrampingclub.org.nz/reports/trip-reports-list"
              target="_blank" rel="noopener">Waimea Tramping Club archive</a>. It is the closest club
           to home and holds about 490 reports, but it asks not to be indexed,
-          so it is linked rather than searched here.</div>`;
+          so it is linked rather than searched here.${tinyTramper(p)}</div>`;
     h += `</div>`;
   }
 
@@ -784,7 +794,7 @@ function showPeak(p) {
           <a href="https://www.waimeatrampingclub.org.nz/reports/trip-reports-list"
              target="_blank" rel="noopener">Waimea Tramping Club archive</a> is worth a look too. It is the closest club to
           home and holds about 490 reports, but it asks not to be indexed, so
-          it is linked rather than searched here.</div></div>`;
+          it is linked rather than searched here.${tinyTramper(p)}</div></div>`;
   }
 
   const rt = p.route;

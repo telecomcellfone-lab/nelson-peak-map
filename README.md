@@ -163,6 +163,7 @@ Most had nothing to sweep.
 
 | Source | Why not |
 |---|---|
+| Tiny Tramper (tinytramper.com) | A personal blog. Its `robots.txt` turns away AI crawlers by name, including ClaudeBot and anthropic-ai, so it is not read or indexed. Each peak links to a search on the site instead, which opens in your own browser. |
 | Waimea Tramping Club | 490 reports and the closest club to home, but `robots.txt` disallows every crawler. Not indexed. The app carries a plain link to their archive instead, which needs no permission. |
 | Auckland Tramping Club | `robots.txt` disallows every crawler |
 | Christchurch TC | route archive is behind a member login |
