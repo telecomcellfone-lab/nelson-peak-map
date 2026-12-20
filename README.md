@@ -363,11 +363,11 @@ Then run `python build_data.py` again.
 
 ## The LINZ API key
 
-`index.html` currently uses the public key from LINZ's own documentation. LINZ
-documents that standard keys need renewing every 90 days and allow a million
-tile requests a month. Developer keys do not expire and have no cap.
-`LINZ-key-request-email.txt` is a ready email asking LINZ for one. When it
-arrives, replace the single marked line near the top of the `<script>` block.
+`index.html` uses a developer key that LINZ Basemaps issued for this project.
+Developer keys do not expire and have no request cap. LINZ confirmed it does not
+need restricting to a site, so it is fine in a public page. Attribution is a
+condition of use and shows in the map corner. The key sits on the single marked
+line near the top of the `<script>` block.
 
 ## Where every number comes from
 
