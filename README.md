@@ -99,7 +99,8 @@ part of the image.
 * **Peaks**, 209 of them, sized and coloured by height.
 * **Route to summit**, the measured line from the road end.
 * **DOC huts**, all 186 in the region. Click one for bunks, category, booking,
-  facilities and whether it is open.
+  facilities and whether it is open. Nine of them also link to their page on
+  remotehuts.co.nz. The list is `REMOTE_HUTS` in `index.html`.
 * **All DOC tracks**, the full official network, 173 tracks.
 
 ## Offline
