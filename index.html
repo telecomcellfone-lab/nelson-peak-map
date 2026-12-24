@@ -882,6 +882,21 @@ function showPeak(p) {
   loadWeather(p);
 }
 
+// Huts that have their own page on remotehuts.co.nz, keyed by DOC's hut name.
+// Each was matched by name and by the grid reference on its page, all within
+// 50 m of DOC's position. That site is mostly West Coast huts, so few overlap.
+const REMOTE_HUTS = {
+  "Burn Creek Hut": "burn-creek-hut",
+  "Greys Hut": "greys-hut",
+  "Johnson Hut": "johnson-hut",
+  "Kākāpō Hut": "kakapo-hut",
+  "Mt Curtis Hut": "mt-curtis-hut",
+  "Nardoo Hut": "nardoo-biv",
+  "Pell Stream Hut": "pell-stream-hut",
+  "Top Waitahu Bivvy": "top-waitahu-biv",
+  "Wheel Creek Hut": "wheel-creek-hut",
+};
+
 function showHut(pr, lngLat) {
   const open = String(pr.status || "").toUpperCase() === "OPEN";
   let h = `<h2 class="peak">${esc(pr.name)}</h2>`;
@@ -915,6 +930,8 @@ function showHut(pr, lngLat) {
   }
   if (pr.introduction) h += `<div class="note">${esc(pr.introduction)}</div>`;
   if (pr.link) h += `<a class="doclink" href="${esc(pr.link)}" target="_blank" rel="noopener">Open the DOC page for this hut</a>`;
+  const remote = REMOTE_HUTS[pr.name];
+  if (remote) h += `<br><a class="doclink" href="https://www.remotehuts.co.nz/${remote}.html" target="_blank" rel="noopener">Open the Remote Huts page for this hut</a>`;
   if (selectedId) highlightRoute(null);
   h += `</div><div class="src"><b>Source:</b> Department of Conservation huts API.<br>
         ${lngLat.lat.toFixed(5)}, ${lngLat.lng.toFixed(5)}</div>`;
